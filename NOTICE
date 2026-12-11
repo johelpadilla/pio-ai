@@ -1,0 +1,22 @@
+PIO-AI: Physics-Informed Ordinal Artificial Intelligence, Ordinal Information Limits & Allostatic Hypergraph Neural ODEs
+Copyright 2026 Johel Padilla-Villanueva, DrPH (ORCID: 0000-0002-5797-6931)
+Department of Environmental Health, Graduate School of Public Health,
+Medical Sciences Campus, University of Puerto Rico, San Juan, PR, USA.
+
+This product implements the machine-checked operators and criteria C1-C9 of the
+Physics-Informed Ordinal AI research program (DOIs: 10.5281/zenodo.24670307,
+10.5281/zenodo.24692968, 10.5281/zenodo.24695324, 10.5281/zenodo.24705650,
+10.5281/zenodo.24728190, 10.5281/zenodo.24764534, and 10.5281/zenodo.24769660)
+developed by Johel Padilla-Villanueva, DrPH.
+
+Under Section 4(d) of the Apache License, Version 2.0, any derivative work or
+software distribution must retain this attribution notice.
+
+DOCTRINAL & METHODOLOGICAL SCOPE NOTICE (Summa Tau Sistemica Tomus I-IV):
+`excess3 = 0.6 * Syn + 0.4 * Surp` is an exportable order-3 methodological
+synergy indicator (Tomus IV); it must not be conflated with ontological act
+(Tomus I), Partial Information Decomposition (PID), or interventional causality.
+
+PATENT-FREE & DEFENSIVE DISCLOSURE PLEDGE:
+The author irrevocably dedicates the disclosed architectures and algorithms as
+open, royalty-free prior art under Apache License 2.0.

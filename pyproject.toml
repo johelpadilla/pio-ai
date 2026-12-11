@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=77.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pio-ai"
+version = "1.0.0"
+description = "Physics-Informed Ordinal AI (PIO-AI): Ordinal Information Limits Sandwich (Wijsman Lambda_M, vdW, Criterion C9), Dual-Clock Allostatic PIO-ODE, Mutual-Clock CSI-PIO, and Directed Triadic Hypergraph EPI-PIO^3."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [
+  {name = "Johel Padilla-Villanueva, DrPH", email = "joel.padilla2@upr.edu"}
+]
+keywords = [
+  "physics-informed-ml",
+  "sciml",
+  "ordinal-statistics",
+  "early-warning-signals",
+  "critical-slowing-down",
+  "neural-ode",
+  "systemic-tau",
+  "recd",
+  "hypergraphs",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Scientific/Engineering :: Atmospheric Science",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+  "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.4",
+]
+
+[project.scripts]
+pio-ai = "pio_ai.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/johelpadilla/pio-ai"
+Repository = "https://github.com/johelpadilla/pio-ai"
+ReviewDOI = "https://doi.org/10.5281/zenodo.24706592"
+OrdinalLimitsDOI = "https://doi.org/10.5281/zenodo.24764534"
+EnvHealthDOI = "https://doi.org/10.5281/zenodo.24769660"
+Community = "https://zenodo.org/communities/tau-sistemic/"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

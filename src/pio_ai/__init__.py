@@ -1,0 +1,112 @@
+"""
+pio_ai: Unified Physics-Informed Ordinal AI, Ordinal Information Limits & Allostatic Hypergraph SDK
+Author: Johel Padilla-Villanueva, DrPH (ORCID: 0000-0002-5797-6931)
+License: Apache-2.0 (Patent-Free, with NOTICE attribution & Summa Tomus I-IV doctrinal guardrails)
+"""
+
+from __future__ import annotations
+
+from .core_recd_tau import (
+    DELTA_OP,
+    GATE_PREFACTOR_P,
+    TAU_CH,
+    TAU_ST,
+    CancellationSummary,
+    cancellation_decomposition,
+    kendall_taub_matrix,
+    recd_gate,
+    recd_tick_and_clock,
+    soft_concordance_matrix_and_jac,
+    soft_pio_loss_and_grad,
+)
+from .hypergraph_ode import (
+    ChronologicalStandardScaler,
+    allostatic_detrend_and_resilience,
+    bitwise_popcnt3_cube_uint64,
+    compute_csi_pio3_and_hyper_epi_pio,
+    compute_directed_triadic_info,
+    estimate_nodal_damping_and_scheffer,
+    fit_hypergraph_multilag_coupling_cal,
+    mann_whitney_auroc,
+    masked_kendall_tau_b_fast,
+    masked_multi_lag_tau_tensor,
+    masked_multi_lag_triadic_tensor,
+    predict_hypergraph_multilag_semigroup,
+)
+from .level3_excess3 import (
+    ALPHA_SURP_FIXED,
+    ALPHA_SYN_FIXED,
+    CertifiedPIOAlarm,
+    Excess3Readout,
+    bandt_pompe_symbols,
+    circular_shift_null_gate,
+    compute_excess3_window,
+    mean_sliding_excess3,
+)
+from .ordinal_limits import (
+    ar1_precision,
+    criterion_c9_diagnostic,
+    detrend_linear,
+    kendall_lag1,
+    klein_d3_fisher_efficiency,
+    lag1_ac,
+    mono_frac_d3,
+    neg_perm_entropy,
+    normal_scores,
+    scheffer_level,
+    spearman_lag1,
+    vdw_lag1,
+    wijsman_affine_llr,
+    wijsman_trend_llr,
+)
+
+__version__ = "1.0.0"
+
+__all__ = [
+    "__version__",
+    "TAU_ST",
+    "TAU_CH",
+    "DELTA_OP",
+    "GATE_PREFACTOR_P",
+    "ALPHA_SYN_FIXED",
+    "ALPHA_SURP_FIXED",
+    "CancellationSummary",
+    "Excess3Readout",
+    "CertifiedPIOAlarm",
+    "ChronologicalStandardScaler",
+    "recd_gate",
+    "recd_tick_and_clock",
+    "kendall_taub_matrix",
+    "cancellation_decomposition",
+    "soft_concordance_matrix_and_jac",
+    "soft_pio_loss_and_grad",
+    "bandt_pompe_symbols",
+    "compute_excess3_window",
+    "mean_sliding_excess3",
+    "circular_shift_null_gate",
+    "normal_scores",
+    "lag1_ac",
+    "detrend_linear",
+    "vdw_lag1",
+    "spearman_lag1",
+    "kendall_lag1",
+    "mono_frac_d3",
+    "neg_perm_entropy",
+    "scheffer_level",
+    "ar1_precision",
+    "wijsman_affine_llr",
+    "wijsman_trend_llr",
+    "klein_d3_fisher_efficiency",
+    "criterion_c9_diagnostic",
+    "mann_whitney_auroc",
+    "masked_kendall_tau_b_fast",
+    "masked_multi_lag_tau_tensor",
+    "masked_multi_lag_triadic_tensor",
+    "compute_directed_triadic_info",
+    "bitwise_popcnt3_cube_uint64",
+    "estimate_nodal_damping_and_scheffer",
+    "allostatic_detrend_and_resilience",
+    "compute_csi_pio3_and_hyper_epi_pio",
+    "fit_hypergraph_multilag_coupling_cal",
+    "predict_hypergraph_multilag_semigroup",
+]
