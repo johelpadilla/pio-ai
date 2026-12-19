@@ -1,12 +1,16 @@
 # `pio-ai` — Physics-Informed Ordinal AI, Ordinal Information Limits & Allostatic Hypergraph Neural ODEs
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-0B2545.svg)](https://opensource.org/licenses/Apache-2.0)
+[![Lean 4.14.0 & Pytest CI](https://github.com/johelpadilla/pio-ai/actions/workflows/ci_lean_and_pages.yml/badge.svg)](https://github.com/johelpadilla/pio-ai/actions/workflows/ci_lean_and_pages.yml)
 [![Paradigm Review](https://zenodo.org/badge/DOI/10.5281/zenodo.24706592.svg)](https://doi.org/10.5281/zenodo.24706592)
 [![Ordinal Limits](https://zenodo.org/badge/DOI/10.5281/zenodo.24764534.svg)](https://doi.org/10.5281/zenodo.24764534)
-[![EnvHealth C9](https://zenodo.org/badge/DOI/10.5281/zenodo.24769660.svg)](https://doi.org/10.5281/zenodo.24769660)
+[![Universal Nu2709](https://zenodo.org/badge/DOI/10.5281/zenodo.25340727.svg)](https://doi.org/10.5281/zenodo.25340727)
+[![Live Interactive Studio](https://img.shields.io/badge/Live_Scaling_Explorer-Air--Gapped_HTML5-1E8449.svg)](https://johelpadilla.github.io/pio-ai/)
 
 **Author:** Johel Padilla-Villanueva, DrPH (`ORCID: 0000-0002-5797-6931`)  
 Department of Environmental Health, Graduate School of Public Health, Medical Sciences Campus, University of Puerto Rico, San Juan, PR, USA (`joel.padilla2@upr.edu`)
+
+> **Launch Interactive Scaling Explorer ($\nu_{\mathrm{RECD}} = \ln 3 / \ln(3/2)$, Zero Install):** [**johelpadilla.github.io/pio-ai**](https://johelpadilla.github.io/pio-ai/) (or open [`docs/index.html`](docs/index.html) offline)
 
 `pio-ai` unifies the reference algorithms and machine-checked operational criteria (`C1–C9`, verified across **Lean 4.14.0** with `0 sorry`) of the **Physics-Informed Ordinal AI (PIO-AI)** and **Ordinal Information Limits** series:
 
@@ -50,7 +54,29 @@ lambda_m = pio_ai.wijsman_affine_llr(X_window, phi0=0.45, phi1=0.85)
 Y_hat = rng.normal(size=(32, 4))
 C_target, tau_s = pio_ai.kendall_taub_matrix(Y_hat)
 loss, grad_Y = pio_ai.soft_pio_loss_and_grad(Y_hat, C_target)
+
+# 3. RECD-gated Parseval-Walsh spectrometer & Zero-RNG G^2 triadic null tower
+u1 = np.tile([0, 0, 1, 1], 40)
+u2 = np.tile([0, 1, 0, 1], 40)
+nt = pio_ai.zero_rng_triadic_null_tower(u1, u2, u1 ^ u2)
+print(nt["triadic_share"], nt["z_perm_triad"], nt["discourse_plane"])
 ```
+
+---
+
+## Machine-Checked Lean 4.14.0 Crosswalk (`0 sorry`, `#print axioms` CI Audited)
+
+Formal verification modules in [`lean/`](lean/) are audited on every commit against pure **Lean 4.14.0**:
+
+| Formal Module in `lean/` | Zenodo DOI | Primary Guarantees Verified (`0 sorry`) | `pio_ai` Python Module |
+| :--- | :--- | :--- | :--- |
+| `06_PIOAICore_GeneralFramework.lean` | `10.5281/zenodo.24670307` | `RECD` stutter-band closure, smooth `PIO-Loss` $\to$ discrete sandwich, `Res_pair` $\leftrightarrow$ `excess³` tracking & `C5` | `core_recd_tau`, `level3_excess3` |
+| `12_TriadicHypergraphPIOODE.lean` | `10.5281/zenodo.24728190` | Dyadic blindness vs. `CSI-PIO³` / `POPCNT³` co-root rescue, chain-rule clone annihilation $S_{\mathrm{dir}}$ & `C8` | `hypergraph_ode` |
+| `13_OrdinalInformationLimit.lean` | `10.5281/zenodo.24764534` | 4-tier Neyman–Pearson/Wijsman Ordinal Sandwich $\Lambda_\rho \le \Lambda_M$, Klein $V_4$ $d=3$ efficiency loss $e_3(\phi)\to 0$ & ramp rescue | `ordinal_limits` |
+| `18_OrdinalEventRenormalization.lean` | `10.5281/zenodo.25176199` | $\mathrm{Diff}_+(\mathbb{R})^d$ copula limits, Fourier–Walsh `maj₃` identity, $\lambda_{\mathrm{RECD}} = 3/2$ & RG non-commutativity | `core_recd_tau` |
+| `20_ClockShearHodgeRG.lean` | `10.5281/zenodo.25220984` | Local clock sheaves, Hodge–Helmholtz clock-shear decomposition, Betti-1 annular obstruction & $\lambda_{\mathrm{ST}} = 9/4$ | `hypergraph_ode` |
+| `22_UniversalExponentNu2709.lean` | `10.5281/zenodo.25340727` | Universal scaling exponent $\nu_{\mathrm{RECD}} \in (2.70951, 2.70952)$, Poincaré–Koenigs master function & Markov RG $\mathcal{G}_3(r)$ | `docs/index.html` Explorer |
+| `26_WalshParseval...lean` | Companion Core | 6-part `BarrierRescueCertificate`, `RECD`-stutter-invariant Parseval–Walsh shares, $K_{12Y}^{\mathrm{int}}$ & Zero-RNG $G^2$ tower | `walsh_null_tower` |
 
 ---
 

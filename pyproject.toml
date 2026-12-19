@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pio-ai"
-version = "1.0.0"
+version = "1.1.0"
 description = "Physics-Informed Ordinal AI (PIO-AI): Ordinal Information Limits Sandwich (Wijsman Lambda_M, vdW, Criterion C9), Dual-Clock Allostatic PIO-ODE, Mutual-Clock CSI-PIO, and Directed Triadic Hypergraph EPI-PIO^3."
 readme = "README.md"
 requires-python = ">=3.10"

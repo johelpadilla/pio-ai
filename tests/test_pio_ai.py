@@ -87,3 +87,42 @@ def test_allostatic_filter_and_popcnt3_hypergraph() -> None:
     )
     assert filt["H_fast"].shape == (60, 4)
     assert np.all(np.isfinite(filt["H_fast"]))
+
+
+def test_barrier_rescue_certificate_and_recd_walsh_null_tower() -> None:
+    # 1. Theorem 1-2: Concrete 6-part BarrierRescueCertificate on kappa=1 balanced edge cancellation
+    cert = pio_ai.BarrierRescueCertificate(
+        name="Balanced_EI_Cancellation_Kappa1",
+        in_domain=lambda s: (s[0] + s[1]) == 0,
+        target_regime=lambda s: (s[0] != 0) or (s[1] != 0),
+        classical_detects=lambda s: (s[0] + s[1]) != 0,
+        tau_detects=lambda s: (abs(s[0]) + abs(s[1])) > 0,
+        abstract_witness=(4, 0),
+        blind_witness=(5, -5),
+        healthy_witness=(0, 0),
+        domain_samples=[(-12, 12), (1, -1), (8, -8), (0, 0)],
+    )
+    rep = cert.verify()
+    assert rep["verified"] is True
+    assert rep["universal_classical_exclusion"] is True
+    assert rep["constructive_tau_equivalence"] is True
+
+    # 2. Theorem 9: RECD active-event gating preserves 100% XOR Walsh spectrum under heavy stuttering
+    u1_act = np.tile([0, 0, 1, 1], 40).astype(np.uint8)
+    u2_act = np.tile([0, 1, 0, 1], 40).astype(np.uint8)
+    v_act = (u1_act ^ u2_act).astype(np.uint8)
+    # Contaminate with 300 silent stuttering frames (0, 0, 0) where RECD gate == 0
+    u1_stut = np.concatenate([u1_act, np.zeros(300, dtype=np.uint8)])
+    u2_stut = np.concatenate([u2_act, np.zeros(300, dtype=np.uint8)])
+    v_stut = np.concatenate([v_act, np.zeros(300, dtype=np.uint8)])
+    recd_mask = np.concatenate([np.ones(160, dtype=np.uint8), np.zeros(300, dtype=np.uint8)])
+
+    sp_raw = pio_ai.walsh_parseval_triad(u1_stut, u2_stut, v_stut, recd_gate_mask=None)
+    sp_recd = pio_ai.walsh_parseval_triad(u1_stut, u2_stut, v_stut, recd_gate_mask=recd_mask)
+    nt_recd = pio_ai.zero_rng_triadic_null_tower(u1_stut, u2_stut, v_stut, recd_gate_mask=recd_mask)
+
+    assert sp_raw["triadic_share"] < 0.70  # wall-clock stuttering dilutes pure triadic share
+    assert sp_recd["triadic_share"] == 1.0  # RECD-gated restores exact 100% triadic share!
+    assert sp_recd["k12v_cumulant_int"] == 160 ** 3
+    assert nt_recd["discourse_plane"] == "TomusIV_ExportableMethod"
+    assert nt_recd["p_g2_triad"] < 1e-40

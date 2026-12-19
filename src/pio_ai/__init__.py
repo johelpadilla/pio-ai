@@ -59,8 +59,13 @@ from .ordinal_limits import (
     wijsman_affine_llr,
     wijsman_trend_llr,
 )
+from .walsh_null_tower import (
+    BarrierRescueCertificate,
+    walsh_parseval_triad,
+    zero_rng_triadic_null_tower,
+)
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 __all__ = [
     "__version__",
@@ -109,4 +114,7 @@ __all__ = [
     "compute_csi_pio3_and_hyper_epi_pio",
     "fit_hypergraph_multilag_coupling_cal",
     "predict_hypergraph_multilag_semigroup",
+    "BarrierRescueCertificate",
+    "walsh_parseval_triad",
+    "zero_rng_triadic_null_tower",
 ]

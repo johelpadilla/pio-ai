@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Johel Padilla-Villanueva, DrPH (ORCID: 0000-0002-5797-6931)" />
+  <meta name="description" content="TauObservatory — Universal Nu-2.70951 Ordinal Scaling Collapse & Correlated Markov Renormalization Interactive Offline Workbench (Lean 4.14.0 Verified)." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none';" />
+  <title>TauObservatory — Universal ν_RECD = ln 3 / ln(3/2) ≈ 2.70951 Scaling Collapse Explorer</title>
+  <style>
+    :root {
+      --bg: #F5F7FA;
+      --card: #FFFFFF;
+      --card-alt: #F8FAFC;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #CBD5E1;
+      --prussian: #0B2545;
+      --sapphire: #0066A2;
+      --gold: #B6862C;
+      --gold-soft: #FEF3C7;
+      --teal: #0F766E;
+      --teal-soft: #CCFBF1;
+      --vermilion: #C0392B;
+      --purple: #6C3483;
+      --grid: #E2E8F0;
+      --shadow: 0 4px 14px rgba(11, 37, 69, 0.06);
+    }
+    html.dark {
+      --bg: #070E1A;
+      --card: #0D1829;
+      --card-alt: #132238;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --border: #243854;
+      --prussian: #38BDF8;
+      --sapphire: #38BDF8;
+      --gold: #F59E0B;
+      --gold-soft: rgba(245, 158, 11, 0.16);
+      --teal: #2DD4BF;
+      --teal-soft: rgba(45, 212, 191, 0.14);
+      --vermilion: #F87171;
+      --purple: #C084FC;
+      --grid: #1E293B;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Avenir Next", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    header {
+      background: linear-gradient(135deg, #061529 0%, #0B2545 55%, #13315C 100%);
+      color: #FFFFFF;
+      border-bottom: 3px solid #B6862C;
+      padding: 1.1rem 1.5rem;
+    }
+    .header-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(182, 134, 44, 0.24);
+      border: 1px solid rgba(212, 163, 68, 0.65);
+      color: #FDE68A;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.35rem;
+    }
+    h1 {
+      font-size: 1.28rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .subtitle {
+      font-size: 0.83rem;
+      color: #CBD5E1;
+      margin-top: 0.15rem;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    button, select {
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .btn-top {
+      background: rgba(255, 255, 255, 0.11);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.42rem 0.85rem;
+      border-radius: 0.45rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+    .btn-top:hover { background: rgba(255, 255, 255, 0.22); }
+    main {
+      max-width: 1380px;
+      margin: 1.25rem auto 2.5rem;
+      padding: 0 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.1rem 1.25rem;
+      box-shadow: var(--shadow);
+    }
+    .controls-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.2rem;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .controls-grid, .plots-grid, .kpi-grid { grid-template-columns: 1fr !important; }
+    }
+    .control-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nu-readout {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--teal);
+      background: var(--teal-soft);
+      padding: 0.12rem 0.55rem;
+      border-radius: 0.38rem;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: #0F766E;
+      height: 7px;
+      margin: 0.35rem 0 0.65rem;
+      cursor: pointer;
+    }
+    .pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+      margin-top: 0.35rem;
+    }
+    .pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.3rem 0.62rem;
+      border-radius: 0.42rem;
+      border: 1px solid var(--border);
+      background: var(--card-alt);
+      color: var(--text);
+      transition: all 0.14s;
+    }
+    .pill:hover { border-color: var(--teal); }
+    .pill.active {
+      background: #0F766E;
+      color: #FFFFFF;
+      border-color: #0F766E;
+    }
+    .pill.flagship {
+      border-color: #B6862C;
+      background: var(--gold-soft);
+      color: #92400E;
+    }
+    html.dark .pill.flagship { color: #FDE68A; }
+    .pill.flagship.active {
+      background: #0B2545;
+      border-color: #B6862C;
+      color: #FFFFFF;
+    }
+    html.dark .pill.flagship.active {
+      background: #78350F;
+      border-color: #F59E0B;
+      color: #FEF3C7;
+    }
+    select.mode-select {
+      width: 100%;
+      padding: 0.48rem 0.65rem;
+      border-radius: 0.45rem;
+      border: 1px solid var(--border);
+      background: var(--card-alt);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.85rem;
+    }
+    .kpi {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: 0.55rem;
+      padding: 0.75rem 0.9rem;
+    }
+    .kpi.gold { border-left-color: var(--gold); }
+    .kpi.sapphire { border-left-color: var(--sapphire); }
+    .kpi.vermilion { border-left-color: var(--vermilion); }
+    .kpi-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .kpi-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin-top: 0.18rem;
+      color: var(--text);
+    }
+    .kpi-sub {
+      font-size: 0.73rem;
+      color: var(--muted);
+      margin-top: 0.12rem;
+    }
+    .plots-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 1fr;
+      gap: 1.15rem;
+    }
+    .canvas-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--prussian);
+      margin-bottom: 0.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .canvas-desc {
+      font-size: 0.77rem;
+      color: var(--muted);
+      margin-bottom: 0.65rem;
+    }
+    canvas {
+      width: 100%;
+      height: 340px;
+      display: block;
+      border-radius: 0.5rem;
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      margin-top: 0.5rem;
+    }
+    th, td {
+      padding: 0.52rem 0.65rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--card-alt);
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .badge-ok {
+      display: inline-block;
+      padding: 0.14rem 0.48rem;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+    .badge-warn {
+      display: inline-block;
+      padding: 0.14rem 0.48rem;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      background: #FEE2E2;
+      color: #991B1B;
+    }
+    html.dark .badge-warn {
+      background: rgba(248, 113, 113, 0.16);
+      color: #FCA5A5;
+    }
+    footer {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+      padding: 1.2rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <div class="brand-badge">TauObservatory Offline Workbench &bull; Lean 4.14.0 Verified (0 sorry)</div>
+        <h1>Universal RECD Scaling Exponent Explorer: &nu;<sub>RECD</sub> = ln 3 / ln(3/2) &approx; 2.70951129</h1>
+        <div class="subtitle">Poincar&eacute;&ndash;Koenigs Master Function F*(x), Correlated 2-State Markov RG Contraction G<sub>3</sub>(r), Odd-Block Russo&ndash;Margulis Ladder &amp; 50 Prospective Real-World Macro-Blocks</div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-top" id="btnExportCSV" type="button">Export Collapsed CSV</button>
+        <button class="btn-top" id="btnTheme" type="button">Toggle Dark / Light</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Interactive Controls Card -->
+    <section class="card">
+      <div class="controls-grid">
+        <div>
+          <div class="control-label">
+            <span>Candidate Scaling Exponent &nu; (Drag to Test Multiscale Data Collapse)</span>
+            <span class="nu-readout" id="nuReadout">&nu; = 2.7095</span>
+          </div>
+          <input type="range" id="nuSlider" min="0.9500" max="5.0000" step="0.0005" value="2.7095" />
+          <div class="pills-row" id="presetPills">
+            <button class="pill" type="button" data-nu="1.0000">Ballistic (r=&minus;1): 1.0000</button>
+            <button class="pill" type="button" data-nu="1.3548">2D Spatio-Temp. &nu;<sub>ST</sub>: 1.3548</button>
+            <button class="pill" type="button" data-nu="2.0000">Gaussian CLT: 2.0000</button>
+            <button class="pill" type="button" data-nu="2.4860">Odd b=7: 2.4860</button>
+            <button class="pill" type="button" data-nu="2.5603">Odd b=5: 2.5603</button>
+            <button class="pill flagship active" type="button" data-nu="2.7095">Intrinsic RECD (b=3): 2.70951</button>
+            <button class="pill" type="button" data-nu="4.6692">Feigenbaum &delta;: 4.6692</button>
+            <button class="pill" type="button" id="btnSnapMin">Snap to Blind argmin E(&nu;)</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="control-label"><span>Experiment &amp; Empirical Stream Mode</span></div>
+          <select class="mode-select" id="modeSelect">
+            <option value="b1_conf">Confirmatory 50-Seed Cascade (W = 27, 81, 243, 729, 2187; b = 3)</option>
+            <option value="real_all">Prospective Real-World Holdout (All 50 Macro-Blocks, 12 Series)</option>
+            <option value="real_aq">Prospective Real-World: Atmospheric &amp; Saharan Dust (30 Blocks)</option>
+            <option value="real_est">Prospective Real-World: Estuarine Biogeochemistry (12 Blocks)</option>
+            <option value="real_riv">Prospective Real-World: Riverine &amp; Dengue Surveillance (8 Blocks)</option>
+            <option value="markov_live">Interactive Correlated 2-State Markov Cascade (Vary Memory r&#8320;)</option>
+            <option value="odd_b5">Odd-Block Majority Cascade: b = 5 (&lambda;=15/8, &nu;=2.5603)</option>
+            <option value="odd_b7">Odd-Block Majority Cascade: b = 7 (&lambda;=35/16, &nu;=2.4860)</option>
+            <option value="st_2d">2D Spatio-Temporal Modular Network R_{3,3} (&lambda;=9/4, &nu;_ST=1.3548)</option>
+          </select>
+
+          <div class="control-label">
+            <span>Markov Lag-1 Autocorrelation Memory r&#8320; &isin; [&minus;0.85, +0.85]</span>
+            <span class="mono" id="r0Readout" style="font-weight:700;">r&#8320; = +0.40 (&nu;(r&#8320;) = 6.64)</span>
+          </div>
+          <input type="range" id="r0Slider" min="-0.85" max="0.85" step="0.01" value="0.40" />
+          <div style="display:flex; gap:1rem; font-size:0.78rem; color:var(--muted); align-items:center;">
+            <label style="display:inline-flex; align-items:center; gap:0.35rem; cursor:pointer;">
+              <input type="checkbox" id="chkTaylor7" checked /> Show Degree-7 Rational Taylor F&#8327;*(x) (Lean T22.2)
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live KPI Strip -->
+    <section class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-title">Current Collapse Error E<sub>coll</sub>(&nu;)</div>
+        <div class="kpi-val" id="kpiEcoll">--</div>
+        <div class="kpi-sub" id="kpiEcollSub">Model-free Bhattacharjee&ndash;Seno residual</div>
+      </div>
+      <div class="kpi gold">
+        <div class="kpi-title">Master-Curve RMSE vs. F*(x)</div>
+        <div class="kpi-val" id="kpiPKRmse">--</div>
+        <div class="kpi-sub" id="kpiPKSub">Poincar&eacute;&ndash;Koenigs exact fixed-point fit</div>
+      </div>
+      <div class="kpi sapphire">
+        <div class="kpi-title">Blind Optimum &nu;&#770;<sub>min</sub> (Active Data)</div>
+        <div class="kpi-val" id="kpiBlindNu">--</div>
+        <div class="kpi-sub" id="kpiBlindSub">Recovered without master-curve knowledge</div>
+      </div>
+      <div class="kpi vermilion">
+        <div class="kpi-title">Quantization Anomaly (&nu; &minus; &nu;<sub>CLT</sub>)</div>
+        <div class="kpi-val" id="kpiAnomaly">+0.7095</div>
+        <div class="kpi-sub">1-bit boolean threshold loss vs. Gaussian &nu;=2</div>
+      </div>
+    </section>
+
+    <!-- Primary Synchronized Plots -->
+    <section class="plots-grid">
+      <div class="card">
+        <div class="canvas-title">
+          <span>1. Live Multiscale Data Collapse onto Poincar&eacute;&ndash;Koenigs F*(x)</span>
+          <span class="mono" style="font-size:0.77rem; color:var(--muted);" id="collapseModeTag">x = u*(&theta;) &middot; W^(1/&nu;)</span>
+        </div>
+        <div class="canvas-desc">Rescales all sample horizons W by W<sup>1/&nu;</sup>. Curves fuse onto F*(x) precisely at the active universality class exponent.</div>
+        <canvas id="canvasCollapse" width="660" height="360"></canvas>
+      </div>
+
+      <div class="card">
+        <div class="canvas-title">
+          <span>2. Model-Free Collapse Discrepancy Landscape E<sub>coll</sub>(&nu;)</span>
+          <span class="mono" style="font-size:0.77rem; color:var(--muted);">Sharp global minimum identifies &nu;*</span>
+        </div>
+        <div class="canvas-desc">Evaluates inter-scale interpolation residual across &nu; &isin; [1.0, 5.0] with zero knowledge of F*(x). Vertical lines mark cardinal universality constants.</div>
+        <canvas id="canvasObjective" width="620" height="360"></canvas>
+      </div>
+    </section>
+
+    <!-- Secondary Analytical & Empirical Plots -->
+    <section class="plots-grid">
+      <div class="card">
+        <div class="canvas-title">
+          <span>3. Correlated 2-State Markov RG Contraction G<sub>3</sub>(r) = r(1+r&sup2;)&sup2;/4</span>
+          <span class="mono" style="font-size:0.77rem; color:var(--teal);">Wegner &omega; = ln 4 / ln 3 &approx; 1.2619</span>
+        </div>
+        <div class="canvas-desc">Drag r&#8320; above to inspect how short-range correlation contracts exponentially to r* = 0 (&lambda;* = 3/2, &nu;* = 2.70951), whereas long-memory Hurst fGn (H=0.85) persists.</div>
+        <canvas id="canvasMarkov" width="660" height="330"></canvas>
+      </div>
+
+      <div class="card">
+        <div class="canvas-title">
+          <span>4. Odd-Block Russo&ndash;Margulis Ladder &nu;(b) vs. Gate Fisher Efficiency &eta;(b)</span>
+          <span class="mono" style="font-size:0.77rem; color:var(--gold);">Lean Theorem T22.7 Verified</span>
+        </div>
+        <div class="canvas-desc">Ternary majority (b = 3) maximizes single-gate boolean Fisher variance retention (3/4 = 75.0% vs. 2/&pi; = 63.7%) while exhibiting the largest hierarchical exponent &nu;(3) = 2.70951.</div>
+        <canvas id="canvasLadder" width="620" height="330"></canvas>
+      </div>
+    </section>
+
+    <!-- Confirmatory Hypotheses Table -->
+    <section class="card">
+      <div class="canvas-title">
+        <span>Pre-Registered Confirmatory Ledger (MANIFEST.sha256 Locked &bull; Seeds 1&ndash;50 &amp; 50 Held-Out Real-World Macro-Blocks)</span>
+        <span class="mono" style="font-size:0.75rem; color:var(--muted);">B = 100,000 Sign-Flip Permutations &bull; 95% BCa CI &bull; Holm &alpha; = 0.05</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table id="hypTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Bench.</th>
+              <th>Lean Anchor</th>
+              <th>Pre-Registered Paired Contrast</th>
+              <th>Mean &Delta;</th>
+              <th>95% BCa CI</th>
+              <th>Wins</th>
+              <th>p<sub>Holm</sub></th>
+              <th>Decision</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Universal-Nu2709-Scaling v1.0.0 &bull; Johel Padilla-Villanueva, DrPH (University of Puerto Rico, Medical Sciences Campus) &bull; Apache-2.0 Open-Source Scientific Software &bull; 100% Client-Side Offline Execution (<code>connect-src 'none'</code>)
+  </footer>
+
+  <script>
+  const EMBEDDED_DATA = {"constants":{"nu_recd_exact":2.709511291351455,"nu_st_exact":1.3547556456757275,"nu_b5_exact":2.56031775622214,"nu_b7_exact":2.485962225529878,"nu_clt":2.0,"delta_feigenbaum":4.66920160910299,"wegner_omega_exact":1.2618595071429148},"primary_hypotheses":[{"id":"H1","benchmark":"B1","theorem_anchor":"T22_1, T22_2, T22_9","contrast":"Model-free multi-curve collapse discrepancy min(E_coll(2.0), E_coll(4.6692), E_coll(1.0)) minus E_coll(nu_RECD = 2.709511) across W in {27, 81, 243, 729, 2187}","mean_delta":0.1592847761684725,"sd_delta":0.030283605023422668,"median_delta":0.1663381038100115,"ci95_lo":0.15005322986224964,"ci95_hi":0.16680538472104223,"wins_out_of_50":50,"ties_out_of_50":0,"p_unadjusted":9.99990000099999e-06,"p_holm":7.999920000799993e-05,"confirmed":true},{"id":"H2","benchmark":"B1","theorem_anchor":"T22_1, T22_12","contrast":"Blind model-free collapse recovery proximity gain |nu_hat_blind - 2.0000| minus |nu_hat_blind - nu_RECD|","mean_delta":0.6123220250827686,"sd_delta":0.13489268330658719,"median_delta":0.7008406042156636,"ci95_lo":0.5683813257644681,"ci95_hi":0.6444471921210989,"wins_out_of_50":50,"ties_out_of_50":0,"p_unadjusted":9.99990000099999e-06,"p_holm":7.999920000799993e-05,"confirmed":true},{"id":"H3","benchmark":"B2","theorem_anchor":"T22_5, T22_6","contrast":"Short-range correlated Markov chains (r_0 in {-0.50,-0.30,+0.30,+0.50}): micro exponent deviation |nu_eff(0->1) - nu_RECD| minus coarse RG deviation |nu_eff(2->4) - nu_RECD|","mean_delta":2.923325153247559,"sd_delta":0.4843669068359797,"median_delta":2.899946282042822,"ci95_lo":2.8068441114613116,"ci95_hi":3.0741733119568466,"wins_out_of_50":50,"ties_out_of_50":0,"p_unadjusted":9.99990000099999e-06,"p_holm":7.999920000799993e-05,"confirmed":true},{"id":"H4","benchmark":"B2","theorem_anchor":"T22_3, T22_4","contrast":"Correlated Markov & Hurst H=0.85 fGn single-step RG prediction: memoryless i.i.d. RMSE minus exact correlated Markov R_tilde_3(theta; r_hat) RMSE","mean_delta":0.0674309294420588,"sd_delta":0.0024634221097337016,"median_delta":0.06701863758628493,"ci95_lo":0.06675686722721962,"ci95_hi":0.068107190757242,"wins_out_of_50":50,"ties_out_of_50":0,"p_unadjusted":9.99990000099999e-06,"p_holm":7.999920000799993e-05,"confirmed":true},{"id":"H5","benchmark":"B3","theorem_anchor":"T22_7, T22_8","contrast":"Blind Russo-Margulis susceptibility-scaling ladder simultaneous ordering margin min(nu_hat(3) - nu_hat(5), nu_hat(5) - nu_hat(7), nu_hat(7) - nu_hat_ST)","mean_delta":0.06873639324238129,"sd_delta":0.03653975030879076,"median_delta":0.07442178429175073,"ci95_lo":0.05818019851988532,"ci95_hi":0.0782991731442142,"wins_out_of_50":48,"ties_out_of_50":0,"p_unadjusted":9.99990000099999e-06,"p_holm":7.999920000799993e-05,"confirmed":true},{"id":"H6","benchmark":"B3","theorem_anchor":"T22_10","contrast":"Bursty asynchronous telemetry (0..5 silent holds): fixed wall-clock Poincar\u00e9-Koenigs collapse RMSE minus event-gated RECD collapse RMSE","mean_delta":1.004732030012792,"sd_delta":0.014855989312681634,"median_delta":1.0059224074212905,"ci95_lo":1.0005279616838134,"ci95_hi":1.0087838168527923,"wins_out_of_50":50,"ties_out_of_50":0,"p_unadjusted":9.99990000099999e-06,"p_holm":7.999920000799993e-05,"confirmed":true},{"id":"H7","benchmark":"B4","theorem_anchor":"T22_1, T22_2, T22_9","contrast":"50 prospective real-world environmental & epidemiological macro-blocks: out-of-sample split-half multiscale RMSE(nu_CLT = 2.0000) minus RMSE(nu_RECD = 2.709511)","mean_delta":0.06356971861320129,"sd_delta":0.06572070148786888,"median_delta":0.0852367998123894,"ci95_lo":0.043003910529316826,"ci95_hi":0.0798275522983402,"wins_out_of_50":41,"ties_out_of_50":0,"p_unadjusted":9.99990000099999e-06,"p_holm":7.999920000799993e-05,"confirmed":true},{"id":"H8","benchmark":"B4","theorem_anchor":"T22_1, T22_2, T22_12","contrast":"50 prospective real-world environmental & epidemiological macro-blocks: out-of-sample split-half multiscale RMSE(delta_Feig = 4.669202) minus RMSE(nu_RECD = 2.709511)","mean_delta":-0.0007856230812571211,"sd_delta":0.09419996568750892,"median_delta":0.0038921698488032577,"ci95_lo":-0.02657222557429157,"ci95_hi":0.02470502087447156,"wins_out_of_50":26,"ties_out_of_50":0,"p_unadjusted":0.95370046299537,"p_holm":0.95370046299537,"confirmed":false}],"b1_collapse_summary":{"thetas":[-0.1,-0.08571428571428572,-0.07142857142857142,-0.05714285714285715,-0.04285714285714286,-0.028571428571428567,-0.01428571428571429,0.0,0.01428571428571429,0.02857142857142858,0.04285714285714287,0.05714285714285716,0.07142857142857142,0.08571428571428572,0.1],"mean_curves_by_W":{"27":[-0.32829135802469134,-0.28321563786008214,-0.23750452674897118,-0.19079259259259262,-0.14368971193415636,-0.09609300411522635,-0.048063374485596715,0.0,0.04806255144032922,0.09609300411522635,0.14368971193415636,0.19079176954732513,0.23750452674897118,0.28321563786008214,0.32829135802469134],"81":[-0.4758790123456789,-0.41416543209876555,-0.349562962962963,-0.2828691358024692,-0.21419999999999997,-0.1437407407407408,-0.07206172839506174,0.0,0.07206172839506174,0.1437407407407408,0.21419999999999997,0.2828691358024692,0.349562962962963,0.41416543209876555,0.4758790123456789],"243":[-0.6627555555555557,-0.5880814814814815,-0.5052592592592593,-0.4140148148148148,-0.31728148148148144,-0.21473333333333333,-0.10853333333333333,0.0,0.10853333333333333,0.21473333333333333,0.31728148148148144,0.4140148148148148,0.5052592592592593,0.5880814814814815,0.6627555555555557],"729":[-0.848088888888889,-0.7796444444444446,-0.6926888888888884,-0.5842888888888887,-0.4600666666666666,-0.3174444444444445,-0.1629333333333333,0.0,0.1629333333333333,0.3174444444444445,0.4600666666666666,0.5842888888888887,0.6926888888888884,0.7796444444444446,0.848088888888889],"2187":[-0.9673333333333332,-0.9347999999999999,-0.8764,-0.7796000000000001,-0.6418000000000003,-0.46206666666666657,-0.2420666666666667,0.0,0.2420666666666667,0.46206666666666657,0.6418000000000003,0.7796000000000001,0.8764,0.9347999999999999,0.9673333333333332]},"nu_hat_blind":{"mean":2.7185020470241477,"sd":0.13121211758885257,"median":2.7051759477835593,"ci95_lo":2.683520613766387,"ci95_hi":2.7556013572578184}},"b2_markov_summary":{"mean_r_trajectories":{"-0.50":[-0.5001564364861741,-0.19566037616099738,-0.057881905975008856,-0.015798317517121865,-0.011745087606631064],"-0.30":[-0.30091120678363775,-0.09007523336594021,-0.025330461268828,-0.008908110637165534,-0.0019476598441994506],"+0.30":[0.3000070149908803,0.09003441932591227,0.021280475381783456,0.0048411610387710845,-0.0030710529176006442],"+0.50":[0.499264931797326,0.19273792222362002,0.04237141324791047,0.00997442206750394,-0.0001666719964594589]},"mean_fgn_h085_r_scales":[0.40908964484276444,0.3654515602698442,0.33917147896769806,0.3085252104040535]},"b3_ladder_summary":{"nu_hat_b3":{"mean":2.706109055363716,"sd":0.02493508713106472,"median":2.702433627480851,"ci95_lo":2.699593834645631,"ci95_hi":2.713271799615229},"nu_hat_b5":{"mean":2.5595629012004637,"sd":0.025028478379139196,"median":2.563774648434108,"ci95_lo":2.5522957678147806,"ci95_hi":2.566146633682563},"nu_hat_b7":{"mean":2.4886856059158653,"sd":0.03396963505293978,"median":2.485035463607992,"ci95_lo":2.479509895118939,"ci95_hi":2.4981537834295473},"nu_hat_st":{"mean":1.3651945389782827,"sd":0.05167391508422545,"median":1.3600697288864616,"ci95_lo":1.352042082299459,"ci95_hi":1.3804475683810842}},"b4_real_world_summary":{"block_points_all":[{"domain":"Atmospheric & Dust","series":"San Juan, PR (Hourly AQ)","block_idx":0,"theta_train":-0.08398539384454877,"u_train":-0.08414399038746549,"r1_train":0.08531120754917801,"sigma_theta_sq":0.0057465548817260265,"emp_M_test":{"3":-0.1267605633802817,"9":-0.15492957746478872,"27":-0.23943661971830985}},{"domain":"Atmospheric & Dust","series":"San Juan, PR (Hourly AQ)","block_idx":1,"theta_train":-0.1705790297339593,"u_train":-0.17192437595371196,"r1_train":0.09148855397589689,"sigma_theta_sq":0.016969458449078642,"emp_M_test":{"3":-0.23943661971830985,"9":-0.3427230046948357,"27":-0.6056338028169014}},{"domain":"Atmospheric & Dust","series":"San Juan, PR (Hourly AQ)","block_idx":2,"theta_train":-0.1664058424621805,"u_train":-0.16765389042523984,"r1_train":0.060597007524115155,"sigma_theta_sq":0.009721385228291683,"emp_M_test":{"3":-0.20500782472613457,"9":-0.24882629107981222,"27":-0.323943661971831}},{"domain":"Atmospheric & Dust","series":"San Juan, PR (Hourly AQ)","block_idx":3,"theta_train":-0.11006781429316641,"u_train":-0.11042586039960751,"r1_train":0.12614386857836174,"sigma_theta_sq":0.014909677990331577,"emp_M_test":{"3":-0.06416275430359937,"9":-0.11737089201877934,"27":-0.1267605633802817}},{"domain":"Atmospheric & Dust","series":"San Juan, PR (Hourly AQ)","block_idx":4,"theta_train":-0.1465832029212311,"u_train":-0.14743325073971936,"r1_train":0.11014080742472283,"sigma_theta_sq":0.008259513625362772,"emp_M_test":{"3":-0.18935837245696402,"9":-0.20187793427230047,"27":-0.323943661971831}},{"domain":"Atmospheric & Dust","series":"Catano, PR (Hourly AQ)","block_idx":0,"theta_train":-0.08398539384454877,"u_train":-0.08414399038746549,"r1_train":0.08531120754917801,"sigma_theta_sq":0.0057465548817260265,"emp_M_test":{"3":-0.1267605633802817,"9":-0.15492957746478872,"27":-0.23943661971830985}},{"domain":"Atmospheric & Dust","series":"Catano, PR (Hourly AQ)","block_idx":1,"theta_train":-0.1705790297339593,"u_train":-0.17192437595371196,"r1_train":0.09148855397589689,"sigma_theta_sq":0.016969458449078642,"emp_M_test":{"3":-0.23943661971830985,"9":-0.3427230046948357,"27":-0.6056338028169014}},{"domain":"Atmospheric & Dust","series":"Catano, PR (Hourly AQ)","block_idx":2,"theta_train":-0.1664058424621805,"u_train":-0.16765389042523984,"r1_train":0.060597007524115155,"sigma_theta_sq":0.009721385228291683,"emp_M_test":{"3":-0.20500782472613457,"9":-0.24882629107981222,"27":-0.323943661971831}},{"domain":"Atmospheric & Dust","series":"Catano, PR (Hourly AQ)","block_idx":3,"theta_train":-0.11006781429316641,"u_train":-0.11042586039960751,"r1_train":0.12614386857836174,"sigma_theta_sq":0.014909677990331577,"emp_M_test":{"3":-0.06416275430359937,"9":-0.11737089201877934,"27":-0.1267605633802817}},{"domain":"Atmospheric & Dust","series":"Catano, PR (Hourly AQ)","block_idx":4,"theta_train":-0.1465832029212311,"u_train":-0.14743325073971936,"r1_train":0.11014080742472283,"sigma_theta_sq":0.008259513625362772,"emp_M_test":{"3":-0.18935837245696402,"9":-0.20187793427230047,"27":-0.323943661971831}},{"domain":"Atmospheric & Dust","series":"Ponce, PR (Hourly AQ)","block_idx":0,"theta_train":-0.07042253521126761,"u_train":-0.07051592838981632,"r1_train":0.10935653091734832,"sigma_theta_sq":0.0,"emp_M_test":{"3":-0.11424100156494522,"9":-0.13615023474178403,"27":-0.23943661971830985}},{"domain":"Atmospheric & Dust","series":"Ponce, PR (Hourly AQ)","block_idx":1,"theta_train":-0.07563901930099114,"u_train":-0.07575482058306574,"r1_train":0.11384304968023591,"sigma_theta_sq":0.0035995771738538476,"emp_M_test":{"3":-0.0892018779342723,"9":-0.107981220657277,"27":-0.1267605633802817}},{"domain":"Atmospheric & Dust","series":"Ponce, PR (Hourly AQ)","block_idx":2,"theta_train":-0.09024517475221701,"u_train":-0.09044208438627072,"r1_train":0.12849899971123788,"sigma_theta_sq":0.007816133858362613,"emp_M_test":{"3":-0.14241001564945227,"9":-0.20187793427230047,"27":-0.18309859154929578}},{"domain":"Atmospheric & Dust","series":"Ponce, PR (Hourly AQ)","block_idx":3,"theta_train":-0.022430881585811163,"u_train":-0.022433893730451668,"r1_train":0.08928819583302844,"sigma_theta_sq":0.008228663325239034,"emp_M_test":{"3":-0.03286384976525822,"9":-0.014084507042253521,"27":0.04225352112676056}},{"domain":"Atmospheric & Dust","series":"Ponce, PR (Hourly AQ)","block_idx":4,"theta_train":-0.09859154929577464,"u_train":-0.09884852078387678,"r1_train":0.15355759193833304,"sigma_theta_sq":0.02555866507610355,"emp_M_test":{"3":-0.18935837245696402,"9":-0.3427230046948357,"27":-0.5492957746478874}},{"domain":"Atmospheric & Dust","series":"Mayaguez, PR (Hourly AQ)","block_idx":0,"theta_train":-0.17162232655190401,"u_train":-0.17299282702451466,"r1_train":0.144039032193823,"sigma_theta_sq":0.0029815276240406433,"emp_M_test":{"3":-0.20187793427230047,"9":-0.3427230046948357,"27":-0.4647887323943662}},{"domain":"Atmospheric & Dust","series":"Mayaguez, PR (Hourly AQ)","block_idx":1,"theta_train":-0.18101199791340636,"u_train":-0.1826229603816881,"r1_train":0.1385662929346147,"sigma_theta_sq":0.0005295922115178334,"emp_M_test":{"3":-0.18935837245696402,"9":-0.25821596244131456,"27":-0.43661971830985913}},{"domain":"Atmospheric & Dust","series":"Mayaguez, PR (Hourly AQ)","block_idx":2,"theta_train":-0.12258737610850287,"u_train":-0.12308278972989509,"r1_train":0.11931756274341002,"sigma_theta_sq":0.0,"emp_M_test":{"3":-0.26134585289514867,"9":-0.3427230046948357,"27":-0.5774647887323944}},{"domain":"Atmospheric & Dust","series":"Mayaguez, PR (Hourly AQ)","block_idx":3,"theta_train":-0.05894627021387585,"u_train":-0.05900101673193435,"r1_train":0.15578843615390353,"sigma_theta_sq":0.024607525812596204,"emp_M_test":{"3":-0.12050078247261346,"9":-0.19248826291079812,"27":-0.29577464788732394}},{"domain":"Atmospheric & Dust","series":"Mayaguez, PR (Hourly AQ)","block_idx":4,"theta_train":-0.1278038601982264,"u_train":-0.1283656795404418,"r1_train":0.13512555180308586,"sigma_theta_sq":0.010629990147303453,"emp_M_test":{"3":-0.19874804381846636,"9":-0.3427230046948357,"27":-0.5774647887323944}},{"domain":"Atmospheric & Dust","series":"Miami, FL (Hourly AQ)","block_idx":0,"theta_train":-0.1497130933750652,"u_train":-0.15061923001555635,"r1_train":0.08793683230991653,"sigma_theta_sq":0.013310517714215347,"emp_M_test":{"3":-0.23630672926447574,"9":-0.352112676056338,"27":-0.4084507042253521}},{"domain":"Atmospheric & Dust","series":"Miami, FL (Hourly AQ)","block_idx":1,"theta_train":-0.17162232655190401,"u_train":-0.17299282702451466,"r1_train":0.13417476949720378,"sigma_theta_sq":0.013014841361058078,"emp_M_test":{"3":-0.27386541471048514,"9":-0.38028169014084506,"27":-0.5774647887323944}},{"domain":"Atmospheric & Dust","series":"Miami, FL (Hourly AQ)","block_idx":2,"theta_train":-0.12050078247261346,"u_train":-0.12097122026464727,"r1_train":0.12095824588999536,"sigma_theta_sq":0.010520874948616851,"emp_M_test":{"3":-0.2112676056338028,"9":-0.2676056338028169,"27":-0.323943661971831}},{"domain":"Atmospheric & Dust","series":"Miami, FL (Hourly AQ)","block_idx":3,"theta_train":-0.1507563901930099,"u_train":-0.15168181028138622,"r1_train":0.14441404534730426,"sigma_theta_sq":0.015826040405286186,"emp_M_test":{"3":-0.2519561815336463,"9":-0.3333333333333333,"27":-0.5492957746478874}},{"domain":"Atmospheric & Dust","series":"Miami, FL (Hourly AQ)","block_idx":4,"theta_train":-0.15388628064684404,"u_train":-0.15487105519247302,"r1_train":0.13074751748246816,"sigma_theta_sq":0.016618711361545767,"emp_M_test":{"3":-0.18309859154929578,"9":-0.23943661971830985,"27":-0.43661971830985913}},{"domain":"Atmospheric & Dust","series":"Baltimore, MD (Hourly AQ)","block_idx":0,"theta_train":-0.35732916014606153,"u_train":-0.37043938612378746,"r1_train":0.13707533008433076,"sigma_theta_sq":0.016882621719067126,"emp_M_test":{"3":-0.5712050078247262,"9":-0.7183098591549296,"27":-0.9154929577464789}},{"domain":"Atmospheric & Dust","series":"Baltimore, MD (Hourly AQ)","block_idx":1,"theta_train":-0.2634324465310381,"u_train":-0.26850423291224246,"r1_train":0.1342788823349755,"sigma_theta_sq":0.015368572749217435,"emp_M_test":{"3":-0.39280125195618154,"9":-0.539906103286385,"27":-0.7464788732394366}},{"domain":"Atmospheric & Dust","series":"Baltimore, MD (Hourly AQ)","block_idx":2,"theta_train":-0.35732916014606153,"u_train":-0.37043938612378746,"r1_train":0.1593837519281891,"sigma_theta_sq":0.017039392246208013,"emp_M_test":{"3":-0.433489827856025,"9":-0.568075117370892,"27":-0.8028169014084507}},{"domain":"Atmospheric & Dust","series":"Baltimore, MD (Hourly AQ)","block_idx":3,"theta_train":-0.27699530516431925,"u_train":-0.28291702167972327,"r1_train":0.1666704710922135,"sigma_theta_sq":0.002248308918796099,"emp_M_test":{"3":-0.38341158059467917,"9":-0.568075117370892,"27":-0.6056338028169014}},{"domain":"Atmospheric & Dust","series":"Baltimore, MD (Hourly AQ)","block_idx":4,"theta_train":-0.2895148669796557,"u_train":-0.2963048574820726,"r1_train":0.16704734961804946,"sigma_theta_sq":0.026357777000041292,"emp_M_test":{"3":-0.4428794992175274,"9":-0.6431924882629108,"27":-0.8028169014084507}},{"domain":"Estuarine Biogeochem.","series":"Bahia Mosquito, Vieques PR","block_idx":0,"theta_train":0.05636070853462158,"u_train":0.05640855910542369,"r1_train":-0.003014543384451847,"sigma_theta_sq":0.011075320422614929,"emp_M_test":{"3":0.033816425120772944,"9":0.014492753623188406,"27":-0.043478260869565216}},{"domain":"Estuarine Biogeochem.","series":"Bahia Mosquito, Vieques PR","block_idx":1,"theta_train":0.05314009661835749,"u_train":0.05318019915715769,"r1_train":0.06509276986911967,"sigma_theta_sq":0.015421471044706127,"emp_M_test":{"3":0.043478260869565216,"9":0.10144927536231885,"27":0.30434782608695654}},{"domain":"Estuarine Biogeochem.","series":"Bahia Mosquito, Vieques PR","block_idx":2,"theta_train":0.15942028985507245,"u_train":0.16051627686820188,"r1_train":0.07366379310344807,"sigma_theta_sq":0.020574010072014697,"emp_M_test":{"3":0.15942028985507245,"9":0.21739130434782608,"27":0.21739130434782608}},{"domain":"Estuarine Biogeochem.","series":"Bahia Mosquito, Vieques PR","block_idx":3,"theta_train":0.05958132045088567,"u_train":0.05963785510823078,"r1_train":0.10325678249412036,"sigma_theta_sq":0.04611466027653622,"emp_M_test":{"3":0.16908212560386474,"9":0.15942028985507245,"27":0.30434782608695654}},{"domain":"Estuarine Biogeochem.","series":"Bahia Mosquito, Vieques PR","block_idx":4,"theta_train":0.1143317230273752,"u_train":0.11473321733973894,"r1_train":0.05170933839608081,"sigma_theta_sq":0.009576674288154653,"emp_M_test":{"3":0.15942028985507245,"9":0.15942028985507245,"27":0.30434782608695654}},{"domain":"Estuarine Biogeochem.","series":"Bahia Mosquito, Vieques PR","block_idx":5,"theta_train":0.23993558776167473,"u_train":0.2437413145575852,"r1_train":0.02428864328672963,"sigma_theta_sq":0.006605260486460873,"emp_M_test":{"3":0.38164251207729466,"9":0.5942028985507246,"27":0.8260869565217391}},{"domain":"Estuarine Biogeochem.","series":"Bahia Mosquito, Vieques PR","block_idx":6,"theta_train":0.12721417069243157,"u_train":0.1277681613931641,"r1_train":0.0888382335436258,"sigma_theta_sq":0.012923378250197744,"emp_M_test":{"3":0.12077294685990338,"9":0.18840579710144928,"27":0.30434782608695654}},{"domain":"Estuarine Biogeochem.","series":"Bahia Mosquito, Vieques PR","block_idx":7,"theta_train":0.13365539452495975,"u_train":0.13429850986124892,"r1_train":-0.03839322215438954,"sigma_theta_sq":0.000753793301784822,"emp_M_test":{"3":0.23671497584541062,"9":0.36231884057971014,"27":0.4782608695652174}},{"domain":"Estuarine Biogeochem.","series":"Patuxent Estuary, MD","block_idx":0,"theta_train":-0.35947712418300654,"u_train":-0.37283783082776145,"r1_train":0.4394914583233355,"sigma_theta_sq":0.1254590273130151,"emp_M_test":{"3":-0.29411764705882354,"9":-0.3333333333333333,"27":-0.29411764705882354}},{"domain":"Estuarine Biogeochem.","series":"Patuxent Estuary, MD","block_idx":1,"theta_train":-0.3289760348583878,"u_train":-0.33908516542043465,"r1_train":0.2894389989708196,"sigma_theta_sq":0.029708333838749018,"emp_M_test":{"3":-0.37254901960784315,"9":-0.5294117647058824,"27":-0.5294117647058824}},{"domain":"Estuarine Biogeochem.","series":"Patuxent Estuary, MD","block_idx":2,"theta_train":-0.3202614379084967,"u_train":-0.3295563808829069,"r1_train":0.2030526112738919,"sigma_theta_sq":0.004646044652025255,"emp_M_test":{"3":-0.29411764705882354,"9":-0.4117647058823529,"27":-0.5294117647058824}},{"domain":"Estuarine Biogeochem.","series":"Patuxent Estuary, MD","block_idx":3,"theta_train":-0.5686274509803921,"u_train":-0.6290101518986442,"r1_train":0.3359914648670112,"sigma_theta_sq":0.005963992956175449,"emp_M_test":{"3":-0.6209150326797386,"9":-0.6862745098039216,"27":-0.8823529411764706}},{"domain":"Riverine Hydrology","series":"Potomac River, MD (01649190)","block_idx":0,"theta_train":-0.6243386243386243,"u_train":-0.708569008804681,"r1_train":0.08048378399723817,"sigma_theta_sq":0.015778583483854896,"emp_M_test":{"3":-0.7619047619047619,"9":-0.9047619047619048,"27":-0.8571428571428571}},{"domain":"Riverine Hydrology","series":"Potomac River, MD (01649190)","block_idx":1,"theta_train":-0.6455026455026455,"u_train":-0.7407109868060063,"r1_train":-0.03468770928677298,"sigma_theta_sq":0.00977957454539857,"emp_M_test":{"3":-0.7619047619047619,"9":-0.8571428571428571,"27":-0.8571428571428571}},{"domain":"Riverine Hydrology","series":"Potomac River, MD (01649190)","block_idx":2,"theta_train":-0.6084656084656085,"u_train":-0.6852036815088501,"r1_train":0.008000950832166787,"sigma_theta_sq":0.009114639724085157,"emp_M_test":{"3":-0.7936507936507936,"9":-0.9523809523809523,"27":-1.0}},{"domain":"Riverine Hydrology","series":"Susquehanna R., MD (01579550)","block_idx":0,"theta_train":0.26666666666666666,"u_train":0.27193287705848446,"r1_train":0.037041019300037656,"sigma_theta_sq":0.04000000000000001,"emp_M_test":{"3":-0.13333333333333333,"9":0.0}},{"domain":"Riverine Hydrology","series":"Susquehanna R., MD (01579550)","block_idx":1,"theta_train":-0.08888888888888889,"u_train":-0.08907703585725134,"r1_train":0.29764374919603365,"sigma_theta_sq":0.11418381344307268,"emp_M_test":{"3":-0.2,"9":-0.6}},{"domain":"Riverine Hydrology","series":"Susquehanna R., MD (01579550)","block_idx":2,"theta_train":0.15555555555555556,"u_train":0.15657299397408314,"r1_train":-0.08292771687212842,"sigma_theta_sq":0.010096021947873818,"emp_M_test":{"3":0.06666666666666667,"9":0.2}},{"domain":"Dengue Surveillance","series":"San Juan, PR (Weekly Dengue)","block_idx":0,"theta_train":-0.24867724867724866,"u_train":-0.25292484876411964,"r1_train":0.028442877740298723,"sigma_theta_sq":0.017469991994781324,"emp_M_test":{"3":-0.25396825396825395,"9":-0.2857142857142857,"27":-0.2857142857142857}},{"domain":"Dengue Surveillance","series":"Iquitos, PE (Weekly Dengue)","block_idx":0,"theta_train":-0.018518518518518517,"u_train":-0.01852021995888188,"r1_train":0.060139614663528664,"sigma_theta_sq":0.02372424354591706,"emp_M_test":{"3":-0.25,"9":-0.5833333333333334,"27":-0.75}}]}};
+
+  (function() {
+    "use strict";
+
+    const NU_RECD = Math.log(3.0) / Math.log(1.5);
+    const NU_ST = 0.5 * NU_RECD;
+    const NU_B5 = Math.log(5.0) / Math.log(15.0 / 8.0);
+    const NU_B7 = Math.log(7.0) / Math.log(35.0 / 16.0);
+
+    function oddLambda(b) {
+      if (b === 3) return 1.5;
+      if (b === 5) return 15.0 / 8.0;
+      if (b === 7) return 35.0 / 16.0;
+      if (b === 9) return 315.0 / 128.0;
+      return 1.5;
+    }
+
+    function rgPolyStep(u, b) {
+      if (b === 3) return 0.5 * u * (3.0 - u * u);
+      const p = 0.5 * (1.0 + u), q = 0.5 * (1.0 - u);
+      if (b === 5) {
+        return (10 * Math.pow(p,3)*Math.pow(q,2) + 5 * Math.pow(p,4)*q + Math.pow(p,5))
+             - (10 * Math.pow(p,2)*Math.pow(q,3) + 5 * p*Math.pow(q,4) + Math.pow(q,5));
+      }
+      if (b === 7) {
+        return (35*Math.pow(p,4)*Math.pow(q,3) + 21*Math.pow(p,5)*Math.pow(q,2) + 7*Math.pow(p,6)*q + Math.pow(p,7))
+             - (35*Math.pow(p,3)*Math.pow(q,4) + 21*Math.pow(p,2)*Math.pow(q,5) + 7*p*Math.pow(q,6) + Math.pow(q,7));
+      }
+      return 0.5 * u * (3.0 - u * u);
+    }
+
+    function fStarMaster(x, b, isST) {
+      const m = 32;
+      if (isST) {
+        let u = Math.max(-0.999999, Math.min(0.999999, x * Math.pow(2.25, -m)));
+        for (let i = 0; i < m; i++) {
+          u = 0.5 * u * (3.0 - u * u);
+          u = 0.5 * u * (3.0 - u * u);
+        }
+        return u;
+      }
+      const lam = oddLambda(b);
+      let u = Math.max(-0.999999, Math.min(0.999999, x * Math.pow(lam, -m)));
+      for (let i = 0; i < m; i++) u = rgPolyStep(u, b);
+      return u;
+    }
+
+    function fStarTaylor7(x) {
+      const x2 = x * x;
+      return x * (1.0 - (4.0/15.0)*x2 + (64.0/975.0)*x2*x2 - (1024.0/77805.0)*x2*x2*x2);
+    }
+
+    // Precompute Koenigs u_b*(theta) = (F_b*)^{-1}(theta) lookup tables for b in {3, 5, 7}
+    // Note: 2D R_{3,3}(theta) = R_3(R_3(theta)) shares the exact b=3 Koenigs field u_3*(theta).
+    const KX = [];
+    const KF_BY_B = { 3: [], 5: [], 7: [] };
+    for (let i = 0; i <= 1200; i++) {
+      const s = -3.8 + (7.6 * i) / 1200.0;
+      const xv = Math.sinh(s);
+      KX.push(xv);
+      KF_BY_B[3].push(fStarMaster(xv, 3, false));
+      KF_BY_B[5].push(fStarMaster(xv, 5, false));
+      KF_BY_B[7].push(fStarMaster(xv, 7, false));
+    }
+
+    function koenigsUForB(theta, b) {
+      const KF = KF_BY_B[b] || KF_BY_B[3];
+      if (theta <= KF[0]) return KX[0];
+      if (theta >= KF[KF.length - 1]) return KX[KX.length - 1];
+      let lo = 0, hi = KF.length - 1;
+      while (hi - lo > 1) {
+        const mid = (lo + hi) >> 1;
+        if (KF[mid] <= theta) lo = mid; else hi = mid;
+      }
+      const t = (theta - KF[lo]) / Math.max(1e-12, KF[hi] - KF[lo]);
+      return KX[lo] + t * (KX[hi] - KX[lo]);
+    }
+
+    function koenigsU(theta) {
+      return koenigsUForB(theta, 3);
+    }
+
+    function markovStep(th, r) {
+      const h = 0.5 * (1.0 - r) * (1.0 - r);
+      return (1.0 + h) * th - h * th * th * th;
+    }
+
+    function markovG3(r) {
+      const s = 1.0 + r * r;
+      return 0.25 * r * s * s;
+    }
+
+    function interp1D(xq, xs, ys) {
+      if (xq <= xs[0]) return ys[0];
+      if (xq >= xs[xs.length - 1]) return ys[ys.length - 1];
+      let lo = 0, hi = xs.length - 1;
+      while (hi - lo > 1) {
+        const mid = (lo + hi) >> 1;
+        if (xs[mid] <= xq) lo = mid; else hi = mid;
+      }
+      const frac = (xq - xs[lo]) / Math.max(1e-12, xs[hi] - xs[lo]);
+      return ys[lo] + frac * (ys[hi] - ys[lo]);
+    }
+
+    function computeActiveDataset(mode, r0) {
+      if (mode === "b1_conf") {
+        const b1 = EMBEDDED_DATA.b1_collapse_summary;
+        const uArr = b1.thetas.map(koenigsU);
+        const scales = [27, 81, 243, 729, 2187];
+        return {
+          kind: "curves",
+          b: 3,
+          isST: false,
+          uBase: uArr,
+          scales: scales,
+          curves: scales.map(W => b1.mean_curves_by_W[String(W)]),
+          labels: scales.map(W => "W=" + W)
+        };
+      }
+      if (mode.startsWith("real_")) {
+        const pts = EMBEDDED_DATA.b4_real_world_summary.block_points_all.filter(bp => {
+          if (mode === "real_aq") return bp.domain === "Atmospheric & Dust";
+          if (mode === "real_est") return bp.domain === "Estuarine Biogeochem.";
+          if (mode === "real_riv") return bp.domain === "Riverine Hydrology" || bp.domain === "Dengue Surveillance";
+          return true;
+        });
+        const byScale = { "3": [], "9": [], "27": [] };
+        pts.forEach(bp => {
+          Object.keys(bp.emp_M_test).forEach(wk => {
+            if (byScale[wk]) {
+              byScale[wk].push({ u: bp.u_train, m: bp.emp_M_test[wk], domain: bp.domain, series: bp.series });
+            }
+          });
+        });
+        return {
+          kind: "scatter_real",
+          b: 3,
+          isST: false,
+          scales: [3, 9, 27],
+          byScale: byScale
+        };
+      }
+      if (mode === "markov_live") {
+        const ths = [];
+        for (let i = -12; i <= 12; i++) ths.push(i * 0.012);
+        const scales = [3, 9, 27, 81, 243];
+        const curves = scales.map(() => []);
+        ths.forEach(th => {
+          let curTh = th, curR = r0;
+          for (let s = 0; s < scales.length; s++) {
+            curTh = markovStep(curTh, curR);
+            curR = markovG3(curR);
+            curves[s].push(curTh);
+          }
+        });
+        return {
+          kind: "curves",
+          b: 3,
+          isST: false,
+          uBase: ths,
+          scales: scales,
+          curves: curves,
+          labels: scales.map(W => "W=" + W)
+        };
+      }
+      if (mode === "odd_b5" || mode === "odd_b7" || mode === "st_2d") {
+        const b = mode === "odd_b5" ? 5 : (mode === "odd_b7" ? 7 : 3);
+        const isST = mode === "st_2d";
+        const ths = [];
+        for (let i = -12; i <= 12; i++) ths.push(i * 0.011);
+        const nLvs = isST ? [1, 2, 3, 4] : (b === 5 ? [1, 2, 3, 4] : [1, 2, 3]);
+        const baseB = isST ? 3 : b;
+        const scales = nLvs.map(n => Math.pow(baseB, n));
+        const curves = scales.map(() => []);
+        ths.forEach(th => {
+          let u = th;
+          for (let s = 0; s < nLvs.length; s++) {
+            if (isST) {
+              u = rgPolyStep(rgPolyStep(u, 3), 3);
+            } else {
+              u = rgPolyStep(u, b);
+            }
+            curves[s].push(u);
+          }
+        });
+        const uArr = ths.map(th => koenigsUForB(th, isST ? 3 : b));
+        return {
+          kind: "curves",
+          b: b,
+          isST: isST,
+          uBase: uArr,
+          scales: scales,
+          curves: curves,
+          labels: scales.map(W => (isST ? "W_t=" : "W=") + W)
+        };
+      }
+      return computeActiveDataset("b1_conf", r0);
+    }
+
+    function evalDiscrepancyAndPK(ds, nu) {
+      if (ds.kind === "scatter_real") {
+        let sqPK = 0, sqRef = 0, cnt = 0;
+        ds.scales.forEach(W => {
+          const factor = Math.pow(W, 1.0 / nu);
+          ds.byScale[String(W)].forEach(pt => {
+            const pred = fStarMaster(pt.u * factor, 3, false);
+            const diff = pt.m - pred;
+            sqPK += diff * diff;
+            sqRef += pt.m * pt.m;
+            cnt++;
+          });
+        });
+        const pkRmse = Math.sqrt(sqPK / Math.max(1, cnt));
+        const nrmse = Math.sqrt(sqPK / Math.max(1e-9, sqRef));
+        return { eColl: nrmse, pkRmse: pkRmse };
+      }
+
+      const S = ds.scales.length;
+      const xsByS = ds.scales.map(W => ds.uBase.map(u => u * Math.pow(W, 1.0 / nu)));
+      let sqErr = 0, sqRef = 0, nPairs = 0;
+      for (let i = 0; i < S; i++) {
+        const xi = xsByS[i], yi = ds.curves[i];
+        for (let k = 0; k < S; k++) {
+          if (i === k) continue;
+          const xk = xsByS[k], yk = ds.curves[k];
+          for (let j = 0; j < xi.length; j++) {
+            if (xi[j] >= xk[0] && xi[j] <= xk[xk.length - 1]) {
+              const yh = interp1D(xi[j], xk, yk);
+              const d = yi[j] - yh;
+              sqErr += d * d;
+              sqRef += yi[j] * yi[j];
+              nPairs++;
+            }
+          }
+        }
+      }
+      const eColl = nPairs > 0 ? Math.sqrt(sqErr / Math.max(1e-12, sqRef)) : 2.0;
+
+      let sqPK = 0, cntPK = 0;
+      for (let i = 0; i < S; i++) {
+        const xi = xsByS[i], yi = ds.curves[i];
+        for (let j = 0; j < xi.length; j++) {
+          const fp = fStarMaster(xi[j], ds.b, ds.isST);
+          const d = yi[j] - fp;
+          sqPK += d * d;
+          cntPK++;
+        }
+      }
+      return { eColl: eColl, pkRmse: Math.sqrt(sqPK / Math.max(1, cntPK)) };
+    }
+
+    function themeColors() {
+      const dark = document.documentElement.classList.contains("dark");
+      return {
+        bg: dark ? "#132238" : "#F8FAFC",
+        grid: dark ? "#1E3350" : "#E2E8F0",
+        axis: dark ? "#94A3B8" : "#475569",
+        text: dark ? "#F1F5F9" : "#0F172A",
+        master: dark ? "#F8FAFC" : "#0B2545",
+        teal: dark ? "#2DD4BF" : "#0F766E",
+        gold: dark ? "#F59E0B" : "#B6862C",
+        sapphire: dark ? "#38BDF8" : "#0066A2",
+        vermilion: dark ? "#F87171" : "#C0392B",
+        purple: dark ? "#C084FC" : "#6C3483"
+      };
+    }
+
+    function setupHiDPICanvas(canvas) {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(300, Math.round(rect.width));
+      const h = Math.max(220, Math.round(rect.height));
+      if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+      }
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w, h };
+    }
+
+    function drawCollapsePlot(ds, nu, showT7) {
+      const canvas = document.getElementById("canvasCollapse");
+      const { ctx, w, h } = setupHiDPICanvas(canvas);
+      const C = themeColors();
+      ctx.fillStyle = C.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const pad = { l: 50, r: 20, t: 20, b: 38 };
+      const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+      const xMax = 2.35, yMax = 1.06;
+      const toX = x => pad.l + ((x + xMax) / (2 * xMax)) * pw;
+      const toY = y => pad.t + ((yMax - y) / (2 * yMax)) * ph;
+
+      // Grid
+      ctx.strokeStyle = C.grid;
+      ctx.lineWidth = 1;
+      [-2, -1, 0, 1, 2].forEach(xv => {
+        ctx.beginPath(); ctx.moveTo(toX(xv), pad.t); ctx.lineTo(toX(xv), pad.t + ph); ctx.stroke();
+        ctx.fillStyle = C.axis; ctx.font = "11px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(xv.toFixed(1), toX(xv), pad.t + ph + 16);
+      });
+      [-1, -0.5, 0, 0.5, 1].forEach(yv => {
+        ctx.beginPath(); ctx.moveTo(pad.l, toY(yv)); ctx.lineTo(pad.l + pw, toY(yv)); ctx.stroke();
+        ctx.fillStyle = C.axis; ctx.font = "11px sans-serif"; ctx.textAlign = "right";
+        ctx.fillText(yv.toFixed(1), pad.l - 7, toY(yv) + 4);
+      });
+
+      // Exact Poincare-Koenigs Master Curve F*(x)
+      ctx.strokeStyle = C.master;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (let i = 0; i <= 200; i++) {
+        const xv = -xMax + (2 * xMax * i) / 200;
+        const yv = fStarMaster(xv, ds.b, ds.isST);
+        if (i === 0) ctx.moveTo(toX(xv), toY(yv)); else ctx.lineTo(toX(xv), toY(yv));
+      }
+      ctx.stroke();
+
+      // Optional Degree-7 Taylor F_7*(x)
+      if (showT7 && ds.b === 3 && !ds.isST) {
+        ctx.save();
+        ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = C.gold;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        for (let i = 0; i <= 120; i++) {
+          const xv = -1.15 + (2.30 * i) / 120;
+          const yv = Math.max(-1.05, Math.min(1.05, fStarTaylor7(xv)));
+          if (i === 0) ctx.moveTo(toX(xv), toY(yv)); else ctx.lineTo(toX(xv), toY(yv));
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      const palette = [C.sapphire, C.teal, C.gold, C.purple, C.vermilion];
+      if (ds.kind === "scatter_real") {
+        const domCols = {
+          "Atmospheric & Dust": C.sapphire,
+          "Estuarine Biogeochem.": C.teal,
+          "Riverine Hydrology": C.gold,
+          "Dengue Surveillance": C.vermilion
+        };
+        ds.scales.forEach(W => {
+          const fac = Math.pow(W, 1.0 / nu);
+          ds.byScale[String(W)].forEach(pt => {
+            const xv = pt.u * fac;
+            if (Math.abs(xv) <= xMax) {
+              ctx.fillStyle = domCols[pt.domain] || C.teal;
+              ctx.beginPath();
+              ctx.arc(toX(xv), toY(pt.m), 4.0, 0, 2 * Math.PI);
+              ctx.fill();
+            }
+          });
+        });
+        Object.keys(domCols).forEach((domName, dIdx) => {
+          ctx.fillStyle = domCols[domName];
+          ctx.font = "bold 10.5px sans-serif";
+          ctx.textAlign = "left";
+          ctx.fillText("● " + domName, pad.l + 10, pad.t + 16 + dIdx * 15);
+        });
+      } else {
+        ds.scales.forEach((W, sIdx) => {
+          const fac = Math.pow(W, 1.0 / nu);
+          const col = palette[sIdx % palette.length];
+          ctx.strokeStyle = col;
+          ctx.fillStyle = col;
+          ctx.lineWidth = 1.7;
+          ctx.beginPath();
+          let started = false;
+          for (let j = 0; j < ds.uBase.length; j++) {
+            const xv = ds.uBase[j] * fac;
+            const yv = ds.curves[sIdx][j];
+            if (Math.abs(xv) <= xMax) {
+              if (!started) { ctx.moveTo(toX(xv), toY(yv)); started = true; }
+              else ctx.lineTo(toX(xv), toY(yv));
+            }
+          }
+          ctx.stroke();
+          for (let j = 0; j < ds.uBase.length; j++) {
+            const xv = ds.uBase[j] * fac;
+            const yv = ds.curves[sIdx][j];
+            if (Math.abs(xv) <= xMax) {
+              ctx.beginPath();
+              ctx.arc(toX(xv), toY(yv), 3.3, 0, 2 * Math.PI);
+              ctx.fill();
+            }
+          }
+          // Legend tag top-left
+          ctx.font = "bold 11px sans-serif";
+          ctx.textAlign = "left";
+          ctx.fillText(ds.labels[sIdx], pad.l + 10, pad.t + 16 + sIdx * 15);
+        });
+      }
+
+      ctx.fillStyle = C.axis;
+      ctx.font = "11.5px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Rescaled coordinate x = u*(θ) · W^(1/ν)", pad.l + pw / 2, h - 7);
+    }
+
+    function drawObjectivePlot(ds, nuCurrent) {
+      const canvas = document.getElementById("canvasObjective");
+      const { ctx, w, h } = setupHiDPICanvas(canvas);
+      const C = themeColors();
+      ctx.fillStyle = C.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const pad = { l: 50, r: 18, t: 20, b: 38 };
+      const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+
+      const nuMin = 0.95, nuMax = 5.0;
+      const grid = [], vals = [];
+      let bestNu = NU_RECD, bestVal = 1e9, maxVal = 0.05;
+      for (let i = 0; i <= 120; i++) {
+        const g = nuMin + ((nuMax - nuMin) * i) / 120;
+        const ev = evalDiscrepancyAndPK(ds, g).eColl;
+        grid.push(g);
+        vals.push(ev);
+        if (ev < bestVal) { bestVal = ev; bestNu = g; }
+        if (ev > maxVal) maxVal = ev;
+      }
+      // Fine local search around bestNu
+      for (let k = -25; k <= 25; k++) {
+        const g = Math.max(nuMin, Math.min(nuMax, bestNu + k * 0.002));
+        const ev = evalDiscrepancyAndPK(ds, g).eColl;
+        if (ev < bestVal) { bestVal = ev; bestNu = g; }
+      }
+
+      const yTop = maxVal * 1.12;
+      const toX = v => pad.l + ((v - nuMin) / (nuMax - nuMin)) * pw;
+      const toY = y => pad.t + (1.0 - y / yTop) * ph;
+
+      ctx.strokeStyle = C.grid;
+      ctx.lineWidth = 1;
+      [1, 2, 3, 4, 5].forEach(v => {
+        ctx.beginPath(); ctx.moveTo(toX(v), pad.t); ctx.lineTo(toX(v), pad.t + ph); ctx.stroke();
+        ctx.fillStyle = C.axis; ctx.font = "11px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(v.toFixed(1), toX(v), pad.t + ph + 16);
+      });
+      for (let k = 0; k <= 4; k++) {
+        const yv = (yTop * k) / 4;
+        ctx.beginPath(); ctx.moveTo(pad.l, toY(yv)); ctx.lineTo(pad.l + pw, toY(yv)); ctx.stroke();
+        ctx.fillStyle = C.axis; ctx.font = "11px sans-serif"; ctx.textAlign = "right";
+        ctx.fillText(yv.toFixed(2), pad.l - 6, toY(yv) + 4);
+      }
+
+      // Reference universality lines
+      const refs = [
+        { v: NU_ST, col: C.sapphire, lbl: "ν_ST 1.355", yOff: 12 },
+        { v: 2.0, col: C.gold, lbl: "CLT 2.0", yOff: 24 },
+        { v: NU_RECD, col: C.teal, lbl: "ν_RECD 2.710", yOff: 12 },
+        { v: 4.6692, col: C.vermilion, lbl: "δ 4.669", yOff: 12 }
+      ];
+      if (ds.b === 5 && !ds.isST) refs.push({ v: NU_B5, col: C.purple, lbl: "ν(5) 2.560", yOff: 26 });
+      if (ds.b === 7 && !ds.isST) refs.push({ v: NU_B7, col: C.purple, lbl: "ν(7) 2.486", yOff: 26 });
+      refs.forEach(rf => {
+        ctx.save();
+        ctx.setLineDash([4, 3]);
+        ctx.strokeStyle = rf.col;
+        ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.moveTo(toX(rf.v), pad.t); ctx.lineTo(toX(rf.v), pad.t + ph); ctx.stroke();
+        ctx.fillStyle = rf.col; ctx.font = "bold 10px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(rf.lbl, toX(rf.v), pad.t + rf.yOff);
+        ctx.restore();
+      });
+
+      // Objective curve
+      ctx.strokeStyle = C.master;
+      ctx.lineWidth = 2.3;
+      ctx.beginPath();
+      for (let i = 0; i < grid.length; i++) {
+        if (i === 0) ctx.moveTo(toX(grid[i]), toY(vals[i]));
+        else ctx.lineTo(toX(grid[i]), toY(vals[i]));
+      }
+      ctx.stroke();
+
+      // Current slider cursor
+      const curE = evalDiscrepancyAndPK(ds, nuCurrent).eColl;
+      ctx.fillStyle = C.vermilion;
+      ctx.beginPath();
+      ctx.arc(toX(nuCurrent), toY(Math.min(yTop, curE)), 5.8, 0, 2 * Math.PI);
+      ctx.fill();
+
+      ctx.fillStyle = C.axis;
+      ctx.font = "11.5px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Candidate scaling exponent ν", pad.l + pw / 2, h - 7);
+
+      return bestNu;
+    }
+
+    function drawMarkovPlot(r0) {
+      const canvas = document.getElementById("canvasMarkov");
+      const { ctx, w, h } = setupHiDPICanvas(canvas);
+      const C = themeColors();
+      ctx.fillStyle = C.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const pad = { l: 48, r: 18, t: 20, b: 36 };
+      const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+      const toX = n => pad.l + (n / 4.0) * pw;
+      const toY = r => pad.t + ((0.90 - r) / 1.80) * ph;
+
+      ctx.strokeStyle = C.grid;
+      for (let n = 0; n <= 4; n++) {
+        ctx.beginPath(); ctx.moveTo(toX(n), pad.t); ctx.lineTo(toX(n), pad.t + ph); ctx.stroke();
+        ctx.fillStyle = C.axis; ctx.font = "11px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText("n=" + n + " (W=" + Math.pow(3, n) + ")", toX(n), pad.t + ph + 16);
+      }
+      [-0.8, -0.4, 0, 0.4, 0.8].forEach(rv => {
+        ctx.beginPath(); ctx.moveTo(pad.l, toY(rv)); ctx.lineTo(pad.l + pw, toY(rv)); ctx.stroke();
+        ctx.fillStyle = C.axis; ctx.font = "11px sans-serif"; ctx.textAlign = "right";
+        ctx.fillText(rv.toFixed(1), pad.l - 6, toY(rv) + 4);
+      });
+
+      // Reference fGn H=0.85 persistent memory from confirmatory B2
+      const fgn = EMBEDDED_DATA.b2_markov_summary.mean_fgn_h085_r_scales;
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = C.vermilion;
+      ctx.lineWidth = 2.0;
+      ctx.beginPath();
+      fgn.forEach((rv, n) => { if (n === 0) ctx.moveTo(toX(n), toY(rv)); else ctx.lineTo(toX(n), toY(rv)); });
+      ctx.stroke();
+      ctx.restore();
+
+      // Active r0 orbit under G_3(r)
+      const orb = [r0];
+      for (let n = 0; n < 4; n++) orb.push(markovG3(orb[orb.length - 1]));
+      ctx.strokeStyle = C.teal;
+      ctx.fillStyle = C.teal;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      orb.forEach((rv, n) => { if (n === 0) ctx.moveTo(toX(n), toY(rv)); else ctx.lineTo(toX(n), toY(rv)); });
+      ctx.stroke();
+      orb.forEach((rv, n) => {
+        ctx.beginPath(); ctx.arc(toX(n), toY(rv), 4.5, 0, 2 * Math.PI); ctx.fill();
+      });
+
+      ctx.font = "bold 11px sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillStyle = C.teal;
+      ctx.fillText("Active Markov orbit r^(n+1) = G_3(r^(n)) -> 0", pad.l + 10, pad.t + 16);
+      ctx.fillStyle = C.vermilion;
+      ctx.fillText("Long-memory fGn (H=0.85, non-contracting)", pad.l + 10, pad.t + 32);
+    }
+
+    function drawLadderPlot() {
+      const canvas = document.getElementById("canvasLadder");
+      const { ctx, w, h } = setupHiDPICanvas(canvas);
+      const C = themeColors();
+      ctx.fillStyle = C.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const pad = { l: 48, r: 48, t: 22, b: 36 };
+      const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+      const bs = [3, 5, 7, 9];
+      const toX = idx => pad.l + (idx / 3.0) * pw;
+      const toYNu = v => pad.t + ((2.85 - v) / (2.85 - 1.95)) * ph;
+      const toYEta = e => pad.t + ((78.0 - e) / (78.0 - 62.0)) * ph;
+
+      ctx.strokeStyle = C.grid;
+      bs.forEach((b, idx) => {
+        ctx.beginPath(); ctx.moveTo(toX(idx), pad.t); ctx.lineTo(toX(idx), pad.t + ph); ctx.stroke();
+        ctx.fillStyle = C.axis; ctx.font = "11px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText("b = " + b, toX(idx), pad.t + ph + 16);
+      });
+      [2.0, 2.2, 2.4, 2.6, 2.8].forEach(v => {
+        ctx.beginPath(); ctx.moveTo(pad.l, toYNu(v)); ctx.lineTo(pad.l + pw, toYNu(v)); ctx.stroke();
+        ctx.fillStyle = C.teal; ctx.font = "11px sans-serif"; ctx.textAlign = "right";
+        ctx.fillText(v.toFixed(1), pad.l - 6, toYNu(v) + 4);
+      });
+
+      // Exact nu(b) curve
+      ctx.strokeStyle = C.teal;
+      ctx.fillStyle = C.teal;
+      ctx.lineWidth = 2.3;
+      ctx.beginPath();
+      bs.forEach((b, idx) => {
+        const nv = Math.log(b) / Math.log(oddLambda(b));
+        if (idx === 0) ctx.moveTo(toX(idx), toYNu(nv)); else ctx.lineTo(toX(idx), toYNu(nv));
+      });
+      ctx.stroke();
+
+      // Empirical 50-seed blind recovery points for b=3,5,7
+      const b3sum = EMBEDDED_DATA.b3_ladder_summary;
+      [b3sum.nu_hat_b3.mean, b3sum.nu_hat_b5.mean, b3sum.nu_hat_b7.mean].forEach((empV, idx) => {
+        ctx.beginPath(); ctx.arc(toX(idx), toYNu(empV), 4.8, 0, 2 * Math.PI); ctx.fill();
+      });
+
+      // Single-gate Fisher efficiency lambda(b)^2 / b (%)
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = C.gold;
+      ctx.fillStyle = C.gold;
+      ctx.lineWidth = 2.1;
+      ctx.beginPath();
+      bs.forEach((b, idx) => {
+        const eta = 100.0 * Math.pow(oddLambda(b), 2) / b;
+        if (idx === 0) ctx.moveTo(toX(idx), toYEta(eta)); else ctx.lineTo(toX(idx), toYEta(eta));
+      });
+      ctx.stroke();
+      bs.forEach((b, idx) => {
+        const eta = 100.0 * Math.pow(oddLambda(b), 2) / b;
+        ctx.beginPath(); ctx.arc(toX(idx), toYEta(eta), 4.0, 0, 2 * Math.PI); ctx.fill();
+        ctx.font = "bold 10px sans-serif"; ctx.textAlign = "left";
+        ctx.fillText(eta.toFixed(1) + "%", toX(idx) + 6, toYEta(eta) - 5);
+      });
+      ctx.restore();
+
+      ctx.font = "bold 11px sans-serif";
+      ctx.textAlign = "right";
+      ctx.fillStyle = C.teal;
+      ctx.fillText("Solid: Exponent ν(b) -> 2", pad.l + pw - 6, pad.t + 16);
+      ctx.fillStyle = C.gold;
+      ctx.fillText("Dashed: Single-Gate Fisher Efficiency λ(b)²/b", pad.l + pw - 6, pad.t + 31);
+    }
+
+    function populateHypTable() {
+      const tbody = document.querySelector("#hypTable tbody");
+      tbody.innerHTML = "";
+      EMBEDDED_DATA.primary_hypotheses.forEach(h => {
+        const tr = document.createElement("tr");
+        const pStr = h.p_holm < 1e-4 ? h.p_holm.toExponential(2) : h.p_holm.toFixed(4);
+        const badge = h.confirmed
+          ? '<span class="badge-ok">Confirmed</span>'
+          : '<span class="badge-warn">Boundary</span>';
+        tr.innerHTML =
+          '<td class="mono" style="font-weight:700;">' + h.id + '</td>' +
+          '<td class="mono">' + h.benchmark + '</td>' +
+          '<td class="mono">' + h.theorem_anchor + '</td>' +
+          '<td>' + h.contrast + '</td>' +
+          '<td class="mono">' + (h.mean_delta >= 0 ? "+" : "") + h.mean_delta.toFixed(4) + '</td>' +
+          '<td class="mono">[' + (h.ci95_lo >= 0 ? "+" : "") + h.ci95_lo.toFixed(4) + ', ' + (h.ci95_hi >= 0 ? "+" : "") + h.ci95_hi.toFixed(4) + ']</td>' +
+          '<td class="mono">' + h.wins_out_of_50 + '/50</td>' +
+          '<td class="mono">' + pStr + '</td>' +
+          '<td>' + badge + '</td>';
+        tbody.appendChild(tr);
+      });
+    }
+
+    let lastBestNu = NU_RECD;
+    let currentDataset = null;
+
+    function refreshAll() {
+      const nu = parseFloat(document.getElementById("nuSlider").value);
+      const r0 = parseFloat(document.getElementById("r0Slider").value);
+      const mode = document.getElementById("modeSelect").value;
+      const showT7 = document.getElementById("chkTaylor7").checked;
+
+      document.getElementById("nuReadout").textContent = "ν = " + nu.toFixed(4);
+      const lamR0 = 1.0 + 0.5 * Math.pow(1.0 - r0, 2);
+      const nuR0 = Math.log(3.0) / Math.log(lamR0);
+      document.getElementById("r0Readout").textContent =
+        "r₀ = " + (r0 >= 0 ? "+" : "") + r0.toFixed(2) + " (ν₁(r₀) = " + nuR0.toFixed(2) + ")";
+
+      currentDataset = computeActiveDataset(mode, r0);
+      const metrics = evalDiscrepancyAndPK(currentDataset, nu);
+
+      drawCollapsePlot(currentDataset, nu, showT7);
+      lastBestNu = drawObjectivePlot(currentDataset, nu);
+      drawMarkovPlot(r0);
+      drawLadderPlot();
+
+      document.getElementById("kpiEcoll").textContent = metrics.eColl.toFixed(4);
+      document.getElementById("kpiEcollSub").textContent =
+        mode.startsWith("real_")
+          ? "Out-of-sample split-half NRMSE (B4 protocol)"
+          : "Model-free Bhattacharjee–Seno residual";
+      document.getElementById("collapseModeTag").textContent =
+        mode === "markov_live"
+          ? "x = θ · W^(1/ν) (Markov flow)"
+          : (mode.startsWith("real_") ? "x = u*(θ̂_train) · W^(1/ν)" : "x = u*(θ) · W^(1/ν)");
+      document.getElementById("kpiPKRmse").textContent = metrics.pkRmse.toFixed(4);
+      document.getElementById("kpiBlindNu").textContent = lastBestNu.toFixed(4);
+      const anom = nu - 2.0;
+      document.getElementById("kpiAnomaly").textContent = (anom >= 0 ? "+" : "") + anom.toFixed(4);
+
+      document.querySelectorAll("#presetPills .pill[data-nu]").forEach(btn => {
+        const target = parseFloat(btn.getAttribute("data-nu"));
+        btn.classList.toggle("active", Math.abs(target - nu) < 0.002);
+      });
+    }
+
+    document.getElementById("nuSlider").addEventListener("input", refreshAll);
+    document.getElementById("r0Slider").addEventListener("input", refreshAll);
+    document.getElementById("modeSelect").addEventListener("change", function() {
+      const m = this.value;
+      if (m === "odd_b5") document.getElementById("nuSlider").value = NU_B5.toFixed(4);
+      else if (m === "odd_b7") document.getElementById("nuSlider").value = NU_B7.toFixed(4);
+      else if (m === "st_2d") document.getElementById("nuSlider").value = NU_ST.toFixed(4);
+      else document.getElementById("nuSlider").value = NU_RECD.toFixed(4);
+      refreshAll();
+    });
+    document.getElementById("chkTaylor7").addEventListener("change", refreshAll);
+
+    document.querySelectorAll("#presetPills .pill[data-nu]").forEach(btn => {
+      btn.addEventListener("click", function() {
+        document.getElementById("nuSlider").value = this.getAttribute("data-nu");
+        refreshAll();
+      });
+    });
+
+    document.getElementById("btnSnapMin").addEventListener("click", function() {
+      document.getElementById("nuSlider").value = lastBestNu.toFixed(4);
+      refreshAll();
+    });
+
+    document.getElementById("btnTheme").addEventListener("click", function() {
+      document.documentElement.classList.toggle("dark");
+      refreshAll();
+    });
+
+    document.getElementById("btnExportCSV").addEventListener("click", function() {
+      if (!currentDataset) return;
+      const nu = parseFloat(document.getElementById("nuSlider").value);
+      const rows = ["scale_W,u_base,rescaled_x,empirical_M,poincare_koenigs_F_star"];
+      if (currentDataset.kind === "scatter_real") {
+        currentDataset.scales.forEach(W => {
+          const fac = Math.pow(W, 1.0 / nu);
+          currentDataset.byScale[String(W)].forEach(pt => {
+            const xv = pt.u * fac;
+            rows.push([W, pt.u.toFixed(6), xv.toFixed(6), pt.m.toFixed(6), fStarMaster(xv, 3, false).toFixed(6)].join(","));
+          });
+        });
+      } else {
+        currentDataset.scales.forEach((W, sIdx) => {
+          const fac = Math.pow(W, 1.0 / nu);
+          for (let j = 0; j < currentDataset.uBase.length; j++) {
+            const u = currentDataset.uBase[j];
+            const xv = u * fac;
+            const yv = currentDataset.curves[sIdx][j];
+            rows.push([W, u.toFixed(6), xv.toFixed(6), yv.toFixed(6), fStarMaster(xv, currentDataset.b, currentDataset.isST).toFixed(6)].join(","));
+          }
+        });
+      }
+      const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Nu2709_Scaling_Collapse_nu_" + nu.toFixed(4) + ".csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    window.addEventListener("resize", refreshAll);
+    populateHypTable();
+    refreshAll();
+  })();
+  </script>
+</body>
+</html>

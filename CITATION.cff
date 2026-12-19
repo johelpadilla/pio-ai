@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use pio-ai, Ordinal Information Limits, Dual-Clock/Allostatic Hypergraph PIO-ODEs, or their Lean 4.14.0 formal proofs, please cite them using the metadata below."
+type: software
+title: "pio-ai: Physics-Informed Ordinal AI, Ordinal Information Limits, Allostatic Hypergraph Neural ODEs, and RECD-Gated Parseval-Walsh Null Towers"
+version: "1.1.0"
+date-released: "2026-12-19"
+license: Apache-2.0
+doi: "10.5281/zenodo.24706592"
+url: "https://johelpadilla.github.io/pio-ai/"
+repository-code: "https://github.com/johelpadilla/pio-ai"
+authors:
+  - family-names: "Padilla-Villanueva"
+    given-names: "Johel"
+    orcid: "https://orcid.org/0000-0002-5797-6931"
+    email: "joel.padilla2@upr.edu"
+    affiliation: "Department of Environmental Health, Graduate School of Public Health, Medical Sciences Campus, University of Puerto Rico, San Juan, PR, USA"
+keywords:
+  - "Physics-Informed Ordinal AI"
+  - "Systemic Tau"
+  - "Discrete Extramental Clock"
+  - "RECD"
+  - "Ordinal Information Limits"
+  - "Critical Slowing Down"
+  - "Triadic Hypergraph Neural ODE"
+  - "Lean 4 Formal Verification"
